@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html style="height:100%">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>可以成为我的宠物吗</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            height:100vh;
+            background:#ffeff3;
+            display:flex;
+            justify-content:flex-start;
+            align-items:center;
+            flex-direction:column;
+            font-family:Arial;
+            font-size:28px;
+            color:#795570;
+            font-weight:bold;
+            background-image:url("bg.png");
+            background-size:280px;
+            background-repeat:no-repeat;
+            background-position:center top 80px;
+            padding-top:480px;
+        }
+        .title{
+            text-align:center;
+            margin-bottom:25px;
+        }
+        .btn-container{
+            display:flex;
+            gap:20px;
+            justify-content:center;
+            align-items:center;
+        }
+        button{
+            padding:10px 30px;
+            font-size:20px;
+            border:none;
+            border-radius:5px;
+            font-weight:bold;
+            cursor:pointer
+        }
+        .btn-yes{background:#e57373;color:white}
+        .btn-no{background:#64b5f6;color:white}
+
+        .success-page{
+            display:none;
+            width:100vw;
+            height:100vh;
+            background:#ffeff3;
+            position:fixed;top:0;left:0;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            background-image:url("success.png");
+            background-size:520px;
+            background-repeat:no-repeat;
+            background-position:center bottom 120px;
+        }
+        .success-text{
+            position:absolute;
+            top:120px;
+            font-size:32px;
+            color:#795570;
+            text-align:center
+        }
+
+        .no-page{
+            display:none;
+            width:100vw;
+            height:100vh;
+            background:#ffeff3;
+            position:fixed;top:0;left:0;
+            overflow:hidden;
+        }
+        .no-page-content {
+            width: 100%;
+            height: 100%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            position: relative;
+            z-index: 10;
+        }
+        .word{
+            position:absolute;
+            color:#000;
+            font-weight:bold;
+            animation:roll linear infinite;
+        }
+        @keyframes roll{
+            0%{transform:translateY(-10vh);opacity:1}
+            100%{transform:translateY(110vh);opacity:0}
+        }
+
+        .heart{
+            position:absolute;
+            color:#ff7a9c;
+            font-size:20px;
+            animation:fall linear infinite;
+        }
+        @keyframes fall{
+            0%{transform:translateY(-10vh);opacity:1}
+            100%{transform:translateY(110vh);opacity:0}
+        }
+
+        .btn-back{
+            background: #28a745;
+            color: #fff;
+            z-index: 999;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div id="main-page">
+        <div class="title">可以成为我的宠物吗</div>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="showSuccess()">求之不得</button>
+            <button class="btn-no" onclick="showNoPage()">不要</button>
+        </div>
+    </div>
+
+    <div id="success-page" class="success-page">
+        <div class="success-text">那我们去散步吧(＞ᴗ＜)♡∘</div>
+    </div>
+
+    <div id="no-page" class="no-page">
+        <div class="no-page-content">
+            <button class="btn-back" onclick="goHome()">对不起我错了</button>
+        </div>
+    </div>
+
+    <script>
+        function showSuccess(){
+            document.getElementById("main-page").style.display="none"
+            document.getElementById("no-page").style.display="none"
+            document.getElementById("success-page").style.display="flex"
+            createHearts();
+        }
+
+        function showNoPage(){
+            document.getElementById("main-page").style.display="none"
+            document.getElementById("success-page").style.display="none"
+            document.getElementById("no-page").style.display="block"
+            
+            let texts=["哼","不许选这个","快回去","只能选求之不得","不可以拒绝","我生气啦","快回头"]
+            let box=document.getElementById("no-page")
+            box.innerHTML = `<div class="no-page-content">
+                <button class="btn-back" onclick="goHome()">对不起我错了</button>
+            </div>`;
+            for(let i=0;i<150;i++){
+                let w=document.createElement("div")
+                w.className="word"
+                w.innerText=texts[Math.floor(Math.random()*texts.length)]
+                w.style.left=Math.random()*95+"vw"
+                w.style.top=Math.random()*(-50)+"vh"
+                w.style.fontSize=Math.random()*25+10+"px"
+                w.style.animationDuration=Math.random()*4+2+"s"
+                box.appendChild(w)
+            }
+        }
+
+        // 修复：返回首页时恢复为默认布局，不破坏样式
+        function goHome(){
+            document.getElementById("main-page").style.display = "";
+            document.getElementById("success-page").style.display = "none";
+            document.getElementById("no-page").style.display = "none";
+        }
+
+        function createHearts(){
+            let successPage = document.querySelector(".success-page");
+            successPage.innerHTML = `<div class="success-text">那我们去散步吧(＞ᴗ＜)♡∘</div>`;
+            
+            setInterval(()=>{
+                let h = document.createElement("div");
+                h.className = "heart";
+                h.innerText = "❤️";
+                h.style.left = Math.random()*100 + "vw";
+                h.style.animationDuration = Math.random()*3+3 + "s";
+                successPage.appendChild(h);
+                setTimeout(()=>h.remove(),5000);
+            },100);
+        }
+    </script>
+</body>
+</html>
